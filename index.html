@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>검 강화 하기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="gold-sticky gold-hidden" id="goldSticky">0G</div>
+  <div class="wrap game-hidden" id="gameWrap">
+    <header>
+      <div>
+        <h1>검 강화 하기</h1>
+        <span>클릭으로 검을 강화하세요 · 실패하면 한 단계 하락</span>
+      </div>
+      <span>성공 확률은 단계가 오를수록 낮아집니다</span>
+    </header>
+
+    <div class="card main-panel">
+      <div class="level-row">
+        <div class="level-title">
+          <div class="pill">현재 장비</div>
+          <div class="level-name" id="currentName">나무 막대기</div>
+          <div class="pill" id="statusText">다음 단계: 나무 검 · 성공 확률 99%</div>
+        </div>
+        <div style="display:grid; gap:8px; justify-items:end;">
+          <div class="pill" id="bestLabel">최고 등급: 나무 막대기</div>
+          <div style="width: 260px;">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <small style="color:var(--muted); display:block; text-align:right; margin-top:6px;">성장도</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="sword-panel">
+        <div class="sword-frame">
+          <img class="sword-image" id="swordImage" src="검/막대기.png" alt="현재 검 스프라이트">
+        </div>
+        <div class="sword-info">
+          <div class="pill">현재 스프라이트</div>
+          <div class="sword-tier" id="spriteLabel">나무 막대기</div>
+          <div class="pill" id="spriteHint">단계에 따라 이미지가 바뀝니다</div>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <small>성공 확률</small>
+          <strong id="chanceLabel">99%</strong>
+        </div>
+        <div class="metric">
+          <small>다음 강화 비용</small>
+          <strong id="costLabel">-</strong>
+        </div>
+        <div class="metric">
+          <small>시도 횟수</small>
+          <strong id="attemptsLabel">0회</strong>
+        </div>
+        <div class="metric">
+          <small>성공 / 실패</small>
+          <strong><span id="successLabel">0</span> / <span id="failLabel">0</span></strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-upgrade" id="upgradeBtn">강화하기</button>
+        <button class="btn-reset" id="sellBtn">판매하기</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h3 style="margin:0;">강화 단계표</h3>
+        <span style="color:var(--muted); font-size:0.95rem;">실패 시 한 단계 하락 (최저는 나무 막대기)</span>
+      </div>
+      <table class="table" id="tableBody">
+        <thead>
+          <tr>
+            <th>단계</th>
+            <th>이름</th>
+            <th>다음 단계 성공 확률</th>
+          </tr>
+        </thead>
+        <tbody id="tierTable"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <h3 style="margin:0;">로그</h3>
+        <span style="color:var(--muted); font-size:0.95rem;">최근 결과가 위에 표시됩니다</span>
+      </div>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <div id="startScreen" class="start-screen">
+    <div class="start-bg">
+      <img src="검/철검.png" alt="철검 배경" />
+    </div>
+    <div class="start-card">
+      <h1>검 강화 하기</h1>
+      <p>클릭으로 검을 강화하며 최강의 검을 완성하세요. 골드를 모아 도전!</p>
+      <div class="start-actions">
+        <button class="btn-start" id="startBtn">시작하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
